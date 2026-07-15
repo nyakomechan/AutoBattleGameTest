@@ -36,12 +36,17 @@
 
 ## 起動方法
 
+**Node.js 20 以上が必要です**(推奨: 22 LTS)。
+
 ```bash
+node --version   # v20 未満なら Node を更新する (例: nvm install 22 && nvm use 22)
 npm install
-npm run dev   # http://localhost:5173 をブラウザで開く
+npm run dev      # http://localhost:5173 をブラウザで開く
 ```
 
 ビルドは `npm run build`(出力は `dist/`)。
+
+> `TypeError: crypto.getRandomValues is not a function` が出て dev サーバが起動しない場合は、Node.js が古い(v16 以前)ことが原因です。Node を 20 以上に更新してから `npm run dev` を実行し直してください。devcontainer の場合はベースイメージを `mcr.microsoft.com/devcontainers/javascript-node:22` などに更新します。
 
 ## 技術構成
 
